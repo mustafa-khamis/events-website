@@ -1,0 +1,39 @@
+.floating-contact {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--color-dna-gold);
+  color: var(--color-paper-white);
+  box-shadow: 0 4px 12px rgba(217, 145, 34, 0.3);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease;
+}
+
+.floating-contact-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-contact:hover {
+  transform: translateY(-5px) scale(1.05);
+  background-color: var(--color-burnt-orange);
+}
+
+@media (max-width: 768px) {
+  .floating-contact {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+  
+  .floating-contact-icon {
+    width: 50px;
+    height: 50px;
+  }
+}

@@ -1,0 +1,132 @@
+.services {
+  background-color: var(--color-warm-ivory);
+}
+
+.services-header {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.services-main-title {
+  color: var(--color-charcoal);
+}
+
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.service-item {
+  display: flex;
+  background-color: var(--color-paper-white);
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 4px;
+}
+
+.service-item:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.service-content {
+  flex: 1;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  background-color: var(--color-paper-white);
+}
+
+.service-number {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-soft-border);
+  transition: color 0.4s ease;
+}
+
+.service-text {
+  margin: 2rem 0;
+}
+
+.service-title {
+  margin-bottom: 1rem;
+  transition: color 0.4s ease;
+}
+
+.service-description {
+  max-width: 400px;
+}
+
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-charcoal);
+  width: max-content;
+}
+
+.service-arrow {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+}
+
+.service-image-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(24, 23, 19, 0.1);
+  z-index: 1;
+  transition: background-color 0.8s ease;
+}
+
+/* Hover Interactions */
+.service-item:hover .service-number {
+  color: var(--color-dna-gold);
+}
+
+.service-item:hover .service-image {
+  transform: scale(1.05);
+}
+
+.service-item:hover .service-image-overlay {
+  background-color: rgba(24, 23, 19, 0.3);
+}
+
+.service-item:hover .service-arrow {
+  transform: translateX(6px);
+  color: var(--color-dna-gold);
+}
+
+@media (max-width: 1024px) {
+  .service-item, .service-item:nth-child(even) {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .service-image-container {
+    height: 300px;
+    width: 100%;
+  }
+
+  .service-content {
+    padding: 3rem 2rem;
+  }
+}
