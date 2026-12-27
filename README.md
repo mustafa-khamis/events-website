@@ -1,16 +1,33 @@
-# React + Vite
+# Events & Weddings
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A one-page demo website for event and wedding companies. React 19 and Vite, no other runtime dependencies besides `lucide-react` icons.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # local development
+npm run build    # production build in dist/
+npm run lint
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Make it your own
 
-## React Compiler
+Everything a company would change lives in [`src/data/content.js`](src/data/content.js):
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **`BRAND`**: name, city, address, hours, phone and social links. Any `&` in the name is drawn in the ornate brand style.
+   - `phoneDigits` and `whatsappDigits` are digits only with the country code, e.g. `250788000000`.
+   - While `whatsappDigits` is empty, WhatsApp still opens with the message ready and asks who to send it to, so the demo works in front of a client.
+   - Set `footnote` to `''` for a live client site.
+2. **`HERO`**: the two photos and one line for each side.
+3. **`SERVICES`**, **`BEFORE`**, **`RUN_OF_DAY`**, **`OCCASIONS`**: services, planning steps, sample schedules and form options.
+4. **`MOMENTS`**: gallery photos. `shape: 'tall'` or `'wide'` makes a larger tile. The desktop grid is four columns; it closes without gaps when the tiles add up to a multiple of four (tall and wide count as two).
+5. **`REVIEWS`**: real client reviews only. The section stays hidden while the list is empty.
 
-## Expanding the Oxlint configuration
+Photos can be an Unsplash id, a file in `public/` such as `/photos/hall.jpg`, or a full URL. Client files look best at 1600px wide or more.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Also update the title, description and `og:image` in `index.html`, which search engines and WhatsApp link previews read.
+
+The colours are at the top of [`src/index.css`](src/index.css).
+
+## Folder note
+
+`client-photos-not-published/` holds the staff photos from the first version of this site. They are outside `public/`, so they are never deployed with the demo.

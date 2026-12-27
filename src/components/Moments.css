@@ -1,0 +1,237 @@
+.moments {
+  padding-block: var(--band);
+}
+
+.moments-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+  padding-inline: var(--pad);
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+
+.moments-head h2 {
+  max-width: 9em;
+}
+
+.moments-filters {
+  display: flex;
+  gap: 8px;
+}
+
+.moments-filters button {
+  min-height: 46px;
+  padding-inline: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.moments-filters button:hover {
+  border-color: var(--ink);
+}
+
+.moments-filters button[aria-pressed='true'] {
+  border-color: var(--wine);
+  background: var(--wine);
+  color: var(--white);
+}
+
+.moments-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(180px, 22vw, 380px);
+  grid-auto-flow: dense;
+  gap: 8px;
+  padding-inline: var(--pad);
+}
+
+.moments-grid .tall {
+  grid-row: span 2;
+}
+
+.moments-grid .wide {
+  grid-column: span 2;
+}
+
+.moments-grid button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--white);
+  text-align: left;
+}
+
+.moments-grid img {
+  transition: scale 1.1s var(--ease);
+}
+
+.moments-grid button:hover img {
+  scale: 1.05;
+}
+
+.moments-grid button > span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 56px 20px 16px;
+  background: linear-gradient(to top, rgb(42 7 17 / 86%), transparent);
+  font-weight: 500;
+}
+
+@media (hover: hover) and (min-width: 700px) {
+  .moments-grid button > span {
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .moments-grid button:hover > span,
+  .moments-grid button:focus-visible > span {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 999px) {
+  .moments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 40vw;
+  }
+}
+
+/* Phones: one swipeable rail, with the next photo peeking in. */
+@media (max-width: 699px) {
+  .moments-filters {
+    width: 100%;
+  }
+
+  .moments-filters button {
+    flex: 1;
+    padding-inline: 8px;
+  }
+
+  .moments-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-padding-inline: var(--pad);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .moments-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .moments-grid li {
+    flex: 0 0 78vw;
+    height: min(112vw, 68svh);
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- Viewer ---------- */
+
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--wine-deep);
+  color: var(--white);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  animation: viewer-in 0.35s ease both;
+}
+
+.viewer-track {
+  display: flex;
+  overflow-x: auto;
+  outline: 0;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.viewer-track::-webkit-scrollbar {
+  display: none;
+}
+
+.viewer-track figure {
+  display: grid;
+  flex: 0 0 100%;
+  place-items: center;
+  height: 100%;
+  padding: 72px clamp(12px, 5vw, 88px) 8px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.viewer-track img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  background: none;
+}
+
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px clamp(16px, 5vw, 88px) calc(20px + env(safe-area-inset-bottom));
+}
+
+.viewer-bar p {
+  margin-right: auto;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.viewer-bar p span {
+  display: block;
+  color: var(--blush);
+  font-size: 0.9375rem;
+}
+
+.viewer-bar button,
+.viewer-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--rule-light);
+  border-radius: 50%;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.viewer-bar button:hover,
+.viewer-close:hover {
+  background: var(--blush);
+  color: var(--ink);
+}
+
+.viewer :focus-visible {
+  outline-color: var(--blush);
+}
+
+.viewer-close {
+  position: absolute;
+  top: 12px;
+  right: clamp(12px, 5vw, 88px);
+}
+
+@keyframes viewer-in {
+  from { opacity: 0; }
+}

@@ -1,132 +1,176 @@
-.services {
-  background-color: var(--color-warm-ivory);
+.statement {
+  display: grid;
+  gap: clamp(32px, 4vw, 64px);
+  padding: var(--band) var(--pad);
 }
 
-.services-header {
-  margin-bottom: 4rem;
-  text-align: center;
+.statement h2 {
+  max-width: 17em;
+  font-size: clamp(2.375rem, 5.9vw, 6rem);
+  line-height: 1.04;
+  text-wrap: pretty;
 }
 
-.services-main-title {
-  color: var(--color-charcoal);
+.statement p {
+  justify-self: end;
+  max-width: 30rem;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
 }
 
-.services-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+/* The sentence inks itself in as it is read. Browsers without scroll timelines show it plainly. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .statement-word {
+      --amp: inherit;
+      animation: ink-in linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 42%;
+    }
+  }
 }
 
-.service-item {
-  display: flex;
-  background-color: var(--color-paper-white);
-  height: 400px;
+@keyframes ink-in {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+/* Each card pins under the header while the next one slides over it. A card taller than the
+   screen pins once its end is visible instead; --height is measured in Services.jsx. */
+.service {
+  position: sticky;
+  top: min(var(--header), calc(100svh - var(--height, 0px)));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: calc(100svh - var(--header));
+  background: var(--ground);
+  color: var(--text);
+}
+
+.service:nth-child(4n + 1) {
+  --ground: var(--wine);
+  --text: var(--white);
+  --amp: var(--blush);
+  --line: var(--rule-light);
+}
+
+.service:nth-child(4n + 2) {
+  --ground: var(--blush);
+  --text: var(--ink);
+  --amp: var(--rose);
+  --line: var(--rule);
+}
+
+.service:nth-child(4n + 3) {
+  --ground: var(--wine-deep);
+  --text: var(--white);
+  --amp: var(--blush);
+  --line: var(--rule-light);
+}
+
+.service:nth-child(4n) {
+  --ground: var(--mist);
+  --text: var(--ink);
+  --amp: var(--rose);
+  --line: var(--rule);
+}
+
+.service-photo {
+  position: relative;
+  order: 2;
   overflow: hidden;
-  position: relative;
-  border-radius: 4px;
 }
 
-.service-item:nth-child(even) {
-  flex-direction: row-reverse;
+.service-photo img {
+  position: absolute;
+  inset: 0;
 }
 
-.service-content {
-  flex: 1;
-  padding: 4rem;
+.service-copy {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  z-index: 2;
-  background-color: var(--color-paper-white);
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(40px, 5vw, 80px) clamp(32px, 5vw, 88px) clamp(40px, 5vw, 80px) var(--pad);
 }
 
-.service-number {
-  font-family: var(--font-heading);
-  font-size: 2rem;
-  font-weight: 600;
-  color: var(--color-soft-border);
-  transition: color 0.4s ease;
+.service h3 {
+  font-size: clamp(2.75rem, 5.4vw, 5.5rem);
+  line-height: 0.98;
 }
 
-.service-text {
-  margin: 2rem 0;
+.service p {
+  max-width: 32rem;
+  margin-top: clamp(16px, 2vw, 28px);
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
 }
 
-.service-title {
-  margin-bottom: 1rem;
-  transition: color 0.4s ease;
+.service ul {
+  width: 100%;
+  max-width: 32rem;
+  margin-block: clamp(20px, 2.6vw, 40px);
 }
 
-.service-description {
-  max-width: 400px;
+.service li {
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.service li:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
 .service-link {
   display: inline-flex;
   align-items: center;
-  color: var(--color-charcoal);
-  width: max-content;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 500;
+  text-decoration: underline 1px;
+  text-underline-offset: 7px;
 }
 
-.service-arrow {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+.service-link svg {
+  transition: translate 0.4s var(--ease);
 }
 
-.service-image-container {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
+.service-link:hover svg {
+  translate: 6px 0;
 }
 
-.service-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.service-image-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(24, 23, 19, 0.1);
-  z-index: 1;
-  transition: background-color 0.8s ease;
-}
-
-/* Hover Interactions */
-.service-item:hover .service-number {
-  color: var(--color-dna-gold);
-}
-
-.service-item:hover .service-image {
-  transform: scale(1.05);
-}
-
-.service-item:hover .service-image-overlay {
-  background-color: rgba(24, 23, 19, 0.3);
-}
-
-.service-item:hover .service-arrow {
-  transform: translateX(6px);
-  color: var(--color-dna-gold);
-}
-
-@media (max-width: 1024px) {
-  .service-item, .service-item:nth-child(even) {
-    flex-direction: column;
-    height: auto;
+@media (max-width: 899px) {
+  .statement p {
+    justify-self: start;
   }
 
-  .service-image-container {
-    height: 300px;
-    width: 100%;
+  .service {
+    grid-template: minmax(168px, 1fr) auto / minmax(0, 1fr);
   }
 
-  .service-content {
-    padding: 3rem 2rem;
+  .service-photo {
+    order: 0;
+  }
+
+  /* Leaves room for the action bar at the bottom of the screen. */
+  .service-copy {
+    padding: 28px var(--pad) calc(100px + env(safe-area-inset-bottom));
+  }
+
+  .service h3 {
+    font-size: clamp(2.5rem, 11.5vw, 4.5rem);
+  }
+
+  .service p {
+    margin-top: 12px;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  .service ul {
+    margin-block: 16px 8px;
+  }
+
+  .service li {
+    padding-block: 9px;
   }
 }

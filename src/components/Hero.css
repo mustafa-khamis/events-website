@@ -1,242 +1,259 @@
 .hero {
+  --amp: var(--blush);
+  --word: clamp(3.5rem, 8vw, 10rem);
+  --under: clamp(176px, 25vh, 240px);
   position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: var(--seam) minmax(0, 1fr);
+  height: 100svh;
+  min-height: 360px;
+  max-height: 1200px;
   overflow: hidden;
-  background-color: var(--color-charcoal);
-  padding-top: var(--header-height);
+  background: var(--wine-deep);
+  transition: --seam 0.9s var(--ease);
 }
 
-.hero-image-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+.hero[data-lean='event'] {
+  --seam: 56%;
 }
 
-.hero-image-container.revealed {
-  clip-path: inset(0 0 0 0);
+.hero[data-lean='wedding'] {
+  --seam: 44%;
 }
 
-.hero-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to right, rgba(24, 23, 19, 0.8) 0%, rgba(24, 23, 19, 0.4) 100%);
-}
-
-.hero-background-text {
-  position: absolute;
-  top: 50%;
-  left: 5%;
-  transform: translateY(-50%) translateX(-20px);
-  font-family: var(--font-heading);
-  font-size: clamp(11rem, 28vw, 34rem);
-  font-weight: 700;
-  color: var(--color-soft-champagne);
-  opacity: 0;
-  z-index: 1;
-  pointer-events: none;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  transition: opacity 2s ease 0.5s, transform 2s ease 0.5s;
-}
-
-.hero-background-text.revealed {
-  opacity: 0.08;
-  transform: translateY(-50%) translateX(0);
-}
-
-.hero-content {
+.hero-side {
   position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  width: 100%;
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+  overflow: hidden;
+  color: var(--white);
+  text-decoration: none;
 }
 
-.hero-text-wrapper {
-  max-width: 650px;
+.hero-event {
+  animation: open-left 1.2s var(--ease) both;
 }
 
-.hero-label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-dna-gold);
-  letter-spacing: 0.15em;
-  margin-bottom: 2rem;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s ease 0.8s, transform 0.8s ease 0.8s;
+.hero-wedding {
+  animation: open-right 1.2s var(--ease) both;
 }
 
-.hero-label.revealed {
-  opacity: 1;
-  transform: translateY(0);
+/* Fixed width, so moving the seam wipes across the photo instead of resizing it. */
+.hero-side img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 60vw;
+  max-width: none;
+  translate: -50% 0;
 }
 
-.hero-title {
-  color: var(--color-paper-white);
-  margin-bottom: 1.5rem;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s ease 1s, transform 0.8s ease 1s;
+.hero-wedding img {
+  object-position: 50% 82%;
 }
 
-.hero-title.revealed {
-  opacity: 1;
-  transform: translateY(0);
+.hero-side::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(42 7 17 / 92%), rgb(42 7 17 / 58%) 34%, transparent 68%),
+    linear-gradient(to bottom, rgb(42 7 17 / 62%), transparent 22%);
 }
 
-.italic-accent {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--color-soft-champagne);
+.hero-copy {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  height: var(--under);
+  padding-top: 16px;
+  animation: rise 0.9s 0.45s var(--ease) both;
 }
 
-.hero-description {
-  color: var(--color-warm-ivory);
-  font-size: 1.125rem;
-  max-width: 500px;
-  margin-bottom: 2.5rem;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s ease 1.2s, transform 0.8s ease 1.2s;
+.hero-event .hero-copy {
+  right: 6.8vw;
+  justify-items: end;
+  text-align: right;
 }
 
-.hero-description.revealed {
-  opacity: 0.9;
-  transform: translateY(0);
+.hero-wedding .hero-copy {
+  left: 6.4vw;
 }
 
-.hero-ctas {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 3rem;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s ease 1.4s, transform 0.8s ease 1.4s;
+.hero-word {
+  position: absolute;
+  bottom: 100%;
+  font-size: var(--word);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
 }
 
-.hero-ctas.revealed {
-  opacity: 1;
-  transform: translateY(0);
+.hero-event .hero-word {
+  right: 0;
 }
 
-.hero-ctas .btn-secondary {
-  color: var(--color-paper-white);
-  border-color: var(--color-paper-white);
+.hero-wedding .hero-word {
+  left: -0.03em;
 }
 
-.hero-ctas .btn-secondary::before {
-  background-color: var(--color-paper-white);
+.hero-line {
+  max-width: 22rem;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.45;
+  text-wrap: balance;
 }
 
-.hero-ctas .btn-secondary:hover {
-  color: var(--color-charcoal);
-}
-
-.hero-trust {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--color-soft-border);
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s ease 1.6s, transform 0.8s ease 1.6s;
-}
-
-.hero-trust.revealed {
-  opacity: 0.8;
-  transform: translateY(0);
-}
-
-.trust-rating {
-  color: var(--color-dna-gold);
+.hero-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--blush);
+  color: var(--blush);
   font-weight: 500;
 }
 
-.hero-decorative {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
+.hero-event .hero-action {
+  justify-self: end;
 }
 
-.gold-line {
-  width: 1px;
-  height: 0;
-  background-color: var(--color-dna-gold);
-  transition: height 1s cubic-bezier(0.16, 1, 0.3, 1) 1.8s;
+.hero-action svg {
+  transition: translate 0.4s var(--ease);
 }
 
-.gold-line.revealed {
-  height: 100px;
+.hero-side:hover .hero-action svg {
+  translate: 6px 0;
 }
 
-.scroll-indicator {
-  opacity: 0;
-  transition: opacity 1s ease 2s;
+.hero-side:focus-visible {
+  outline: 3px solid var(--blush);
+  outline-offset: -8px;
 }
 
-.scroll-indicator.revealed {
-  opacity: 1;
+.hero-amp {
+  position: absolute;
+  bottom: var(--under);
+  left: var(--seam);
+  z-index: 2;
+  font-size: calc(var(--word) * 1.9);
+  line-height: 0.68;
+  translate: -50% 0;
+  pointer-events: none;
+  animation: amp-in 1.1s 0.15s var(--ease) both;
 }
 
-.mouse {
-  width: 24px;
-  height: 36px;
-  border: 1px solid var(--color-soft-champagne);
-  border-radius: 12px;
-  display: flex;
-  justify-content: center;
-  padding-top: 6px;
-}
-
-.wheel {
-  width: 2px;
-  height: 6px;
-  background-color: var(--color-dna-gold);
-  border-radius: 1px;
-  animation: scroll 1.5s infinite;
-}
-
-@keyframes scroll {
-  0% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(12px); opacity: 0; }
-}
-
-@media (max-width: 768px) {
-  .hero-content {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-top: 6rem;
+/* Upright phones and tablets: the two worlds stack, and the "&" sits on the fold between them.
+   A phone turned sideways keeps the side-by-side layout. */
+@media (max-width: 899px) and (max-aspect-ratio: 1) {
+  .hero {
+    --word: clamp(4rem, 19.5vw, 8.5rem);
+    grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr);
+    min-height: 580px;
   }
 
-  .hero-ctas {
-    flex-direction: column;
+  .hero-event {
+    animation-name: open-up;
   }
 
-  .hero-decorative {
-    display: none;
+  .hero-wedding {
+    animation-name: open-down;
   }
+
+  .hero-side img {
+    left: 0;
+    width: 100%;
+    translate: none;
+  }
+
+  .hero-event img {
+    object-position: 50% 62%;
+  }
+
+  .hero-wedding img {
+    object-position: 50% 78%;
+  }
+
+  .hero-side::after {
+    background: linear-gradient(to top, rgb(42 7 17 / 94%), rgb(42 7 17 / 50%) 48%, rgb(42 7 17 / 6%) 88%);
+  }
+
+  .hero-event::after {
+    background:
+      linear-gradient(to top, rgb(42 7 17 / 94%), rgb(42 7 17 / 50%) 48%, transparent 84%),
+      linear-gradient(to bottom, rgb(42 7 17 / 66%), transparent 34%);
+  }
+
+  .hero-side .hero-copy {
+    inset: auto var(--pad) clamp(18px, 3svh, 32px);
+    justify-items: start;
+    gap: 10px;
+    height: auto;
+    padding: 0;
+    text-align: left;
+  }
+
+  .hero-side .hero-word {
+    position: static;
+    margin-left: -0.05em;
+    line-height: 0.92;
+  }
+
+  .hero-line {
+    max-width: 20rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .hero-side .hero-action {
+    justify-self: start;
+    margin-top: 2px;
+  }
+
+  .hero-amp {
+    top: 50%;
+    right: calc(var(--pad) - 6px);
+    bottom: auto;
+    left: auto;
+    font-size: min(38vw, 18rem);
+    line-height: 1;
+    translate: 0 -50%;
+  }
+}
+
+/* Wider stacked panels crop more height, so aim the photo at the couple's faces. */
+@media (min-width: 560px) and (max-width: 899px) and (max-aspect-ratio: 1) {
+  .hero-wedding img {
+    object-position: 50% 58%;
+  }
+}
+
+@keyframes open-left {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes open-right {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes open-up {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes open-down {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes amp-in {
+  from { opacity: 0; scale: 0.7; rotate: -14deg; }
 }

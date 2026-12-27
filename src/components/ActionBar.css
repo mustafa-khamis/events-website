@@ -1,0 +1,66 @@
+.action-bar {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 32px);
+  z-index: 40;
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.35s, translate 0.5s var(--ease);
+}
+
+.action-bar.is-visible {
+  opacity: 1;
+  translate: 0;
+}
+
+.action-chat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 0 8px 28px rgb(42 7 17 / 24%);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.25s;
+}
+
+.action-chat:hover {
+  background: var(--blush);
+}
+
+/* On larger screens the header already carries the main button. */
+.action-bar .button {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .action-bar {
+    inset: auto 12px calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 6px;
+    max-width: 440px;
+    margin-inline: auto;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--wine-deep);
+    box-shadow: 0 0 0 1px var(--rule-light), 0 12px 36px rgb(42 7 17 / 38%);
+  }
+
+  .action-bar .button {
+    display: inline-flex;
+    flex: 1;
+  }
+
+  .action-chat {
+    flex: 1;
+    padding-inline: 16px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--white);
+  }
+}

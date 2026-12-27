@@ -1,52 +1,53 @@
+import { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { SERVICES } from '../data/content';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import { SERVICES, STATEMENT, STATEMENT_NOTE } from '../data/content';
+import Amp from './Amp';
+import Photo from './Photo';
 import './Services.css';
 
-function ServiceItem({ service, index }) {
-  const [ref, isRevealed] = useScrollReveal({ threshold: 0.2, triggerOnce: true });
-  
-  return (
-    <div 
-      className={`service-item reveal-fade-up ${isRevealed ? 'is-revealed' : ''}`}
-      ref={ref}
-      style={{ transitionDelay: `${index * 0.1}s` }}
-    >
-      <div className="service-content">
-        <span className="service-number">{service.id}</span>
-        <div className="service-text">
-          <h3 className="service-title">{service.title}</h3>
-          <p className="service-description">{service.description}</p>
-        </div>
-        <a href="#contact" className="service-link" aria-label={`Enquire about ${service.title}`}>
-          <ArrowRight className="service-arrow" size={24} />
-        </a>
-      </div>
-      
-      <div className="service-image-container">
-        <div className="service-image-overlay"></div>
-        <img src={service.image} alt={service.title} className="service-image" />
-      </div>
-    </div>
-  );
-}
+export default function Services({ onAsk }) {
+  const stackRef = useRef(null);
 
-export default function Services() {
-  const [ref, isRevealed] = useScrollReveal();
+  useEffect(() => {
+    const observer = new ResizeObserver((entries) => {
+      entries.forEach(({ target }) => target.style.setProperty('--height', `${target.offsetHeight}px`));
+    });
+    [...stackRef.current.children].forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="services" className="services section-padding">
-      <div className="container" ref={ref}>
-        <div className={`services-header reveal-fade-up ${isRevealed ? 'is-revealed' : ''}`}>
-          <span className="section-label">OUR EXPERTISE</span>
-          <h2 className="services-main-title">Crafting exceptional moments.</h2>
-        </div>
-
-        <div className="services-list">
-          {SERVICES.map((service, index) => (
-            <ServiceItem key={service.id} service={service} index={index} />
+    <section className="services" id="services" aria-labelledby="services-title">
+      <div className="statement">
+        <h2 id="services-title">
+          {STATEMENT.split(' ').map((word, index) => (
+            <span className="statement-word" key={index}>
+              <Amp>{word}</Amp>{' '}
+            </span>
           ))}
-        </div>
+        </h2>
+        <p>{STATEMENT_NOTE}</p>
+      </div>
+
+      <div className="service-stack" ref={stackRef}>
+        {SERVICES.map((service) => (
+          <article className="service" key={service.id}>
+            <div className="service-photo">
+              <Photo photo={service.photo} alt={service.alt} sizes="(min-width: 900px) 50vw, 100vw" />
+            </div>
+            <div className="service-copy">
+              <h3><Amp>{service.title}</Amp></h3>
+              <p>{service.text}</p>
+              <ul>
+                {service.includes.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <a href="#enquire" className="service-link" onClick={() => onAsk(service.title)}>
+                Ask about this service
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

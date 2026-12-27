@@ -1,0 +1,28 @@
+.reviews {
+  padding: var(--band) var(--pad);
+  background: var(--mist);
+}
+
+.reviews-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(40px, 5vw, 80px);
+  margin-top: clamp(36px, 5vw, 72px);
+}
+
+.reviews blockquote {
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.reviews figcaption {
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+.reviews figcaption span {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
